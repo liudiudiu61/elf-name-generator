@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Name Generator — Names for Characters, Kingdoms, Taverns &amp; More</title>
+    <meta name="description" content="Generate fantasy names for characters, kingdoms, taverns, magical artifacts, and more. Free tool for writers, DMs, and game designers.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ========== LANGUAGE SELECTOR ========== */
+        .language-selector {
+            margin-left: auto;
+        }
+        .language-selector select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: #E0DAF0;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23E0DAF0' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 32px;
+        }
+        .language-selector select:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: #C9A84C;
+        }
+        .language-selector select:focus {
+            outline: none;
+            border-color: #C9A84C;
+            box-shadow: 0 0 0 2px rgba(201,168,76,0.2);
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .site-header .container {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .language-selector {
+                margin-left: 0;
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .language-selector select {
+                width: auto;
+                min-width: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo">✦ FantasyNameForge</a>
+        <nav class="site-nav">
+            <ul>
+                <li><a href="name-generators.html">Name Generators</a></li>
+                <li><a href="index.html">Elf Names</a></li>
+                <li><a href="dnd-name-generator.html">DnD Names</a></li>
+                <li><a href="fantasy-name-generator.html" aria-current="page">Fantasy Names</a></li>
+            </ul>
+        </nav>
+        <div class="language-selector">
+            <select id="language-selector" aria-label="Select Language">
+                <option value="en" selected>🇺🇸 English</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="pl">🇵🇱 Polski</option>
+                <option value="de">🇩🇪 Deutsch</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="name-generators.html">Name Generators</a></li>
+            <li>Fantasy Name Generator</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h1>Fantasy Name Generator</h1>
+        <p class="hero-sub">Generate evocative names for characters, kingdoms, taverns, magical artifacts, and anything else your fantasy world needs. Perfect for writers, dungeon masters, and game designers.</p>
+    </div>
+</section>
+
+<!-- GENERATOR -->
+<section class="generator-section">
+    <div class="container">
+        <div class="generator-card">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="category-select">Category</label>
+                    <select id="category-select">
+                        <option value="character">Character Name</option>
+                        <option value="kingdom">Kingdom / Realm</option>
+                        <option value="tavern">Tavern / Inn</option>
+                        <option value="artifact">Magical Artifact</option>
+                        <option value="villain">Villain / Dark Lord</option>
+                        <option value="city">City / Town</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="style-select">Style</label>
+                    <select id="style-select">
+                        <option value="classic">Classic Fantasy</option>
+                        <option value="dark">Dark / Gothic</option>
+                        <option value="whimsical">Whimsical / Light</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="count-select">Number of Names</label>
+                    <select id="count-select">
+                        <option value="6">6 names</option>
+                        <option value="8">8 names</option>
+                        <option value="12">12 names</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-generate" id="btn-generate">✦ Generate Fantasy Names</button>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="results-area" class="results-area">
+            <p class="results-placeholder">Select a category and style, then click generate to discover your fantasy names.</p>
+        </div>
+        <div class="results-actions" id="results-actions" style="display:none;">
+            <button class="btn-secondary" id="btn-copy-all">Copy All Names</button>
+            <button class="btn-generate" id="btn-regenerate">✦ Generate Again</button>
+        </div>
+
+        <!-- SAVED -->
+        <div class="saved-section" id="saved-section">
+            <h3>♥ Saved Names</h3>
+            <div id="saved-list" class="saved-list"></div>
+            <div class="saved-actions">
+                <button class="btn-secondary btn-sm" id="btn-copy-saved">Copy Saved Names</button>
+                <button class="btn-secondary btn-sm" id="btn-clear-saved">Clear All</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<section class="content-section">
+    <div class="container content-area">
+        <h2>How to Use the Fantasy Name Generator</h2>
+        <p>Choose a category from the dropdown to tell the generator what kind of name you need. A "Character Name" produces personal names suitable for heroes and NPCs. "Kingdom / Realm" generates grand, sweeping names for nations and empires. "Tavern / Inn" creates colorful establishment names with the two-word structure fantasy taverns are famous for. "Magical Artifact" produces legendary-sounding names for weapons, relics, and enchanted objects. "Villain / Dark Lord" gives you ominous, powerful names for antagonists. "City / Town" generates place names that could anchor any region on your fantasy map.</p>
+        <p>Next, pick a style. Classic Fantasy gives you traditional, Tolkien-esque results. Dark / Gothic skews toward grimmer, more foreboding names. Whimsical / Light produces softer, more playful names suited to fairy tales and lighthearted campaigns. Then set your count and click generate.</p>
+
+        <h2>Fantasy Naming Tips for Writers and DMs</h2>
+
+        <h3>Character Names</h3>
+        <p>A protagonist's name should be easy to remember and distinct from other characters in your story or campaign. Avoid giving multiple important characters names that start with the same letter or sound too similar. Two to three syllables is the sweet spot for readability. If you're naming NPCs that players will encounter briefly, one- or two-syllable names work best so they can be recalled on the fly.</p>
+
+        <h3>Kingdom and Place Names</h3>
+        <p>Kingdoms and realms benefit from names that evoke their character. A prosperous trade empire might have a name with bright vowels and rolling consonants, while a crumbling necromantic kingdom should sound heavier and darker. Consider how the name looks on a map — it should be legible, distinctive, and not easily confused with neighboring regions. Adding a title like "the Dominion of" or "the Free Holds of" before the name can add gravitas.</p>
+
+        <h3>Tavern Names</h3>
+        <p>The classic fantasy tavern name follows a "The [Adjective] [Noun]" pattern — think "The Prancing Pony" or "The Rusty Dragon." The best tavern names are evocative, slightly humorous, and easy to say. They should give players an instant mental image of the establishment's character. Our generator follows this beloved naming convention while keeping results fresh and surprising.</p>
+
+        <h3>Magical Artifacts</h3>
+        <p>Legendary items deserve legendary names. The most memorable artifact names combine a poetic or archaic word with a concept that hints at the item's power — "Dawnbreaker," "The Scepter of Eternal Night," or "Frostmourne." Our generator produces names in this tradition, giving you a starting point that you can refine to match the artifact's specific lore in your world.</p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Can I use these names in my published novel or game?</h3>
+        <p>Yes. All generated names are free to use for any purpose, including commercial projects like published novels, indie video games, and paid DnD content. No attribution required.</p>
+
+        <h3>How are the names generated?</h3>
+        <p>Our generator uses curated pools of prefixes, suffixes, and structural patterns specific to each category and style. Character names follow fantasy linguistic conventions, tavern names use the classic adjective-noun structure, kingdom names employ regal phonetic patterns, and so on. Every name is an original combination, not pulled from existing fiction.</p>
+
+        <h3>Can I customize the names further?</h3>
+        <p>Absolutely. Treat the generated names as a starting point. Swap a syllable, change an ending, combine two generated names, or use one as inspiration for something entirely your own. The best fantasy names often come from iterating on a seed idea.</p>
+    </div>
+</section>
+
+<!-- RELATED -->
+<section class="related-section">
+    <div class="container">
+        <h2 class="related-title">Explore More Name Generators</h2>
+        <div class="related-grid">
+            <a href="index.html" class="related-card">
+                <h3>Elf Name Generator</h3>
+                <p>Generate names for High Elves, Wood Elves, Dark Elves, Night Elves, Blood Elves, and Half Elves.</p>
+            </a>
+            <a href="dnd-name-generator.html" class="related-card">
+                <h3>DnD Name Generator</h3>
+                <p>Names for all DnD races including Dwarves, Halflings, Tieflings, Dragonborn, and more.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>&copy; 2025 FantasyNameForge. All rights reserved. All generated names are free to use.</p>
+        <nav class="footer-nav">
+            <a href="about.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="contact.html">Contact</a>
+            <a href="sitemap.html">Sitemap</a>
+        </nav>
+    </div>
+</footer>
+
+<script>
+const fantasyData = {
+    character: {
+        classic: {
+            prefixes: ["Aeld","Bran","Cael","Dor","Elan","Fael","Gwyn","Hal","Isen","Jorin","Kael","Lor","Myr","Nor","Orin","Per","Quen","Rael","Syl","Thar","Val","Wren","Xan","Yar","Zel"],
+            suffixes: ["ric","wen","dor","iel","ath","wyn","mir","ius","on","ek","ara","ina","eth","lyn","os","ard","iel","enn","ora","is"]
+        },
+        dark: {
+            prefixes: ["Mor","Drak","Sev","Nex","Vor","Mal","Kry","Gor","Bael","Ash","Carn","Doom","Fen","Grim","Hex","Nok","Rav","Skar","Thorn","Umbr"],
+            suffixes: ["gath","ius","ek","on","ax","oth","ren","mar","iel","ash","or","uk","eth","yn","is","orn","eld","rak","oss","ain"]
+        },
+        whimsical: {
+            prefixes: ["Pip","Bree","Clover","Daisy","Fern","Glin","Holly","Ivy","Joy","Kit","Lark","Moon","Nectar","Olive","Petal","Quinn","Robin","Sun","Twi","Wil"],
+            suffixes: ["belle","kin","berry","song","brook","leaf","light","shine","bloom","dale","heart","wing","spell","drop","dew","star","mist","glow","drift","puff"]
+        },
+        meanings: ["Destined Hero","Wandering Soul","Keeper of Secrets","Chosen One","Silver Tongued","Storm Born","Light Bringer","Shadow Walker","Dream Weaver","Fate Touched","Star Bound","Flame Kissed","Wind Caller","Moon Blessed","Earth Shaper","Iron Willed","Crystal Gazer","Void Seeker","Dawn Herald","Ancient Soul"]
+    },
+    kingdom: {
+        classic: {
+            prefixes: ["Ald","Bel","Cor","Dun","Eld","Fal","Gal","High","Ith","Kel","Lor","Mer","Nor","Ost","Pel","Rath","Sil","Thal","Val","Wes"],
+            suffixes: ["oria","anor","mere","haven","heim","rath","gard","thas","wyn","dor","mark","stead","holm","mond","dale","ridge","veil","moor","crest","fall"]
+        },
+        dark: {
+            prefixes: ["Mor","Dread","Nul","Ash","Blight","Carn","Doom","Fell","Grim","Holl","Mal","Neth","Oss","Rav","Shade","Skull","Thorn","Umbra","Void","Wraith"],
+            suffixes: ["gaard","mourn","reach","fell","keep","hold","grave","deep","waste","bane","end","hollow","dark","mire","haunt","tomb","scape","shroud","break","doom"]
+        },
+        whimsical: {
+            prefixes: ["Amber","Blossom","Crystal","Dawn","Ever","Fay","Glen","Honey","Isle","Jewel","King","Lily","Mist","Noble","Opal","Pearl","Rain","Silver","Sun","Twi"],
+            suffixes: ["vale","garden","brook","meadow","glen","field","light","song","bloom","shire","wood","land","spring","heart","haven","glade","mist","dale","crest","crown"]
+        },
+        meanings: ["Eternal Empire","Forgotten Dominion","Shining Realm","Ancestral Homeland","United Provinces","Sovereign Territory","Enchanted Domain","Free Holds","Grand Dynasty","Sacred Kingdom","Twilight Sovereignty","Blessed Lands","Iron Confederation","Arcane Protectorate","Golden Alliance","Storm Dominion","Verdant Republic","Obsidian Throne","Crystal Monarchy","Phoenix Imperium"]
+    },
+    tavern: {
+        classic: {
+            adj: ["Golden","Silver","Prancing","Wandering","Jolly","Iron","Copper","Laughing","Dancing","Singing","Crimson","Merry","Noble","Rusty","Brave","Gilded","Lucky","Amber","Whistling","Roaming"],
+            noun: ["Dragon","Stag","Griffin","Pony","Barrel","Shield","Crown","Fox","Goblet","Hart","Lantern","Maiden","Knight","Raven","Tankard","Wolf","Horn","Helm","Lion","Eagle"]
+        },
+        dark: {
+            adj: ["Blind","Bleeding","Broken","Crooked","Dead","Drowned","Ghostly","Grim","Hollow","Last","Lonely","Lost","Mourning","Pale","Rotting","Shadow","Silent","Sunken","Wicked","Withered"],
+            noun: ["Crow","Coffin","Gallows","Goblin","Hangman","Hound","Noose","Phantom","Rat","Rogue","Serpent","Skull","Specter","Spider","Thorn","Tomb","Vulture","Wraith","Dagger","Bone"]
+        },
+        whimsical: {
+            adj: ["Bubbly","Cozy","Dreamy","Enchanted","Friendly","Giggly","Happy","Sleepy","Sparkly","Sunny","Tipsy","Tumbling","Whispering","Wobbling","Charming","Breezy","Fluffy","Glowing","Rosy","Twinkly"],
+            noun: ["Acorn","Bunny","Cauldron","Fairy","Firefly","Kitten","Mushroom","Otter","Pixie","Pumpkin","Rainbow","Sparrow","Starling","Teapot","Treehouse","Unicorn","Buttercup","Hedgehog","Duckling","Dandelion"]
+        }
+    },
+    artifact: {
+        classic: {
+            prefixes: ["Dawn","Star","Crown","Oath","Storm","Light","Truth","Fate","Glory","Soul","Moon","Sun","Spell","Rune","Aether","Dream","Spirit","Sage","Valor","Guardian's"],
+            suffixes: ["breaker","bringer","blade","forge","keeper","singer","weaver","ward","caller","seeker","shard","heart","fire","stone","brand","edge","fang","fall","gaze","throne"]
+        },
+        dark: {
+            prefixes: ["Soul","Blood","Death","Shadow","Void","Doom","Night","Plague","Bone","Wrath","Blight","Curse","Dread","Famine","Grave","Malice","Nether","Sorrow","Terror","Venom"],
+            suffixes: ["reaper","drinker","render","bane","maw","shroud","thorn","chain","wail","touch","eater","whisper","grip","scar","mark","spike","howl","edge","end","rot"]
+        },
+        whimsical: {
+            prefixes: ["Wish","Wonder","Giggle","Sparkle","Twinkle","Charm","Dream","Feather","Honey","Joy","Luck","Melody","Petal","Rain","Shimmer","Song","Star","Tickle","Whimsy","Bubble"],
+            suffixes: ["spinner","weaver","stone","wand","gem","bell","charm","crown","dust","flute","lamp","mirror","orb","ring","staff","vial","bloom","drop","light","pearl"]
+        },
+        meanings: ["Legendary Relic","Ancient Power","Forgotten Treasure","Cursed Heirloom","Divine Gift","Enchanted Weapon","Mythic Focus","Planar Key","Sacred Seal","Timeless Wonder","Void Fragment","Arcane Conduit","Elemental Core","World Shaper","Fate Binder","Soul Vessel","War Ender","Realm Anchor","Star Fragment","Primordial Shard"]
+    },
+    villain: {
+        classic: {
+            prefixes: ["Sar","Mor","Drak","Zal","Vor","Kael","Ner","Thal","Xer","Mal","Azar","Bel","Cor","Dar","Gor","Hex","Ith","Kron","Lych","Nox"],
+            suffixes: ["goth","umon","thas","andor","imus","azar","onis","rath","moth","ikus","ael","entus","ius","okhar","anax","emon","orth","urak","exis","orim"]
+        },
+        dark: {
+            prefixes: ["Abys","Blight","Carn","Doom","Eter","Flay","Grav","Holl","Infern","Kal","Lord","Maw","Null","Obli","Pesti","Ruin","Scourge","Torment","Under","Void"],
+            suffixes: ["maker","born","lord","king","master","father","eye","hand","tongue","fang","crown","blade","wrath","soul","shade","prince","heart","walker","bane","reign"]
+        },
+        whimsical: {
+            prefixes: ["Snick","Grub","Fizz","Nob","Prick","Snoot","Twitch","Wart","Bumble","Crank","Drip","Flick","Gloom","Hick","Jinx","Knob","Lurk","Miff","Nit","Snag"],
+            suffixes: ["wick","bottom","nose","worth","fingers","toes","belly","cap","pants","boots","snout","wobble","grump","fuss","mutter","poke","snatch","tangle","crumble","fidget"]
+        },
+        meanings: ["The Undying","The Merciless","Scourge of Nations","The Betrayer","Lord of Ruin","The Desolator","Herald of Doom","The Corruptor","Master of Shadows","The Tyrant","Eater of Worlds","The Forsaken","Bane of Light","The Dread Sovereign","The Whisperer","End Bringer","The Maleficent","Architect of Pain","The Inevitable","Soul Harvester"]
+    },
+    city: {
+        classic: {
+            prefixes: ["Alder","Bram","Crest","Dove","Elder","Fox","Glen","Haven","Iron","King's","Lake","Mill","North","Oak","Port","River","Stone","Thorn","White","Wind"],
+            suffixes: ["ford","gate","haven","bridge","bury","crest","dell","fell","garde","helm","keep","march","port","reach","shire","stead","vale","wall","watch","wood"]
+        },
+        dark: {
+            prefixes: ["Ash","Black","Blight","Carrion","Dead","Dusk","Gallow","Grim","Hallow","Iron","Mire","Nether","Plague","Rot","Shade","Skull","Smoke","Sorrow","Thorn","Wraith"],
+            suffixes: ["moor","pit","hold","barrow","deep","fen","fall","grave","hollow","marsh","mouth","point","rest","scar","spire","watch","waste","weald","wick","yard"]
+        },
+        whimsical: {
+            prefixes: ["Apple","Berry","Bright","Clover","Daisy","Fawn","Golden","Honey","Ivy","Joy","Kite","Lily","Maple","Nettle","Plum","Rose","Sage","Thistle","Willow","Wren"],
+            suffixes: ["brook","field","green","hill","hollow","lane","meadow","nook","pond","ridge","spring","thicket","town","village","walk","well","wind","yard","bloom","dale"]
+        },
+        meanings: ["Trading Hub","Ancient Settlement","Frontier Outpost","Royal Capital","Hidden Refuge","Crossroads Town","Harbor City","Mining Colony","Sacred Ground","Pilgrim's Rest","Market Town","Border Fortress","River Port","Mountain Hold","Coastal Haven","Forest Village","Desert Oasis","Scholarly Retreat","Artisan Quarter","Free City"]
+    }
+};
+
+let savedNames = [];
+
+function generateFantasyName(category, style) {
+    const cat = fantasyData[category];
+
+    // Tavern: special "The Adj Noun" format
+    if (category === "tavern") {
+        const pool = cat[style];
+        const adj = pool.adj[Math.floor(Math.random() * pool.adj.length)];
+        const noun = pool.noun[Math.floor(Math.random() * pool.noun.length)];
+        return { name: `The ${adj} ${noun}`, meaning: "A popular local establishment" };
+    }
+
+    const pool = cat[style];
+    const prefix = pool.prefixes[Math.floor(Math.random() * pool.prefixes.length)];
+    const suffix = pool.suffixes[Math.floor(Math.random() * pool.suffixes.length)];
+    const meanings = cat.meanings;
+    const meaning = meanings[Math.floor(Math.random() * meanings.length)];
+
+    // Artifacts and villain sometimes get "The" prefix
+    if ((category === "artifact" || category === "villain") && Math.random() < 0.3) {
+        return { name: `The ${prefix}${suffix}`, meaning: meaning };
+    }
+
+    return { name: prefix + suffix, meaning: meaning };
+}
+
+function renderResults(names) {
+    const area = document.getElementById("results-area");
+    area.innerHTML = "";
+    const grid = document.createElement("div");
+    grid.className = "results-grid";
+    names.forEach(n => {
+        const card = document.createElement("div");
+        card.className = "name-card";
+        card.innerHTML = `
+            <div class="name-card-top">
+                <span class="name-text">${n.name}</span>
+                <div class="name-actions">
+                    <button class="btn-icon btn-copy" title="Copy name" onclick="copyText('${n.name.replace(/'/g, "\\'")}')">📋</button>
+                    <button class="btn-icon btn-save" title="Save name" onclick="saveName('${n.name.replace(/'/g, "\\'")}', this)">♡</button>
+                </div>
+            </div>
+            <span class="name-meaning">"${n.meaning}"</span>
+        `;
+        grid.appendChild(card);
+    });
+    area.appendChild(grid);
+    document.getElementById("results-actions").style.display = "flex";
+}
+
+function generate() {
+    const category = document.getElementById("category-select").value;
+    const style = document.getElementById("style-select").value;
+    const count = parseInt(document.getElementById("count-select").value);
+    const names = [];
+    const seen = new Set();
+    let attempts = 0;
+    while (names.length < count && attempts < 200) {
+        const n = generateFantasyName(category, style);
+        if (!seen.has(n.name)) {
+            seen.add(n.name);
+            names.push(n);
+        }
+        attempts++;
+    }
+    renderResults(names);
+}
+
+function copyText(text) {
+    navigator.clipboard.writeText(text);
+}
+
+function saveName(name, btn) {
+    if (!savedNames.includes(name)) {
+        savedNames.push(name);
+        btn.textContent = "♥";
+        renderSaved();
+    }
+}
+
+function renderSaved() {
+    const list = document.getElementById("saved-list");
+    list.innerHTML = "";
+    savedNames.forEach((n, i) => {
+        const tag = document.createElement("span");
+        tag.className = "saved-tag";
+        tag.innerHTML = `${n} <button onclick="removeSaved(${i})">✕</button>`;
+        list.appendChild(tag);
+    });
+}
+
+function removeSaved(i) {
+    savedNames.splice(i, 1);
+    renderSaved();
+}
+
+document.getElementById("btn-generate").addEventListener("click", generate);
+document.getElementById("btn-regenerate").addEventListener("click", generate);
+document.getElementById("btn-copy-all").addEventListener("click", () => {
+    const names = document.querySelectorAll(".name-text");
+    const text = Array.from(names).map(n => n.textContent).join("\n");
+    navigator.clipboard.writeText(text);
+});
+document.getElementById("btn-copy-saved").addEventListener("click", () => {
+    navigator.clipboard.writeText(savedNames.join("\n"));
+});
+document.getElementById("btn-clear-saved").addEventListener("click", () => {
+    savedNames = [];
+    renderSaved();
+});
+
+// Language switching functionality
+const languageSelector = document.getElementById('language-selector');
+const currentPath = window.location.pathname;
+const currentPage = currentPath.split('/').pop() || 'index.html';
+
+languageSelector.addEventListener('change', (e) => {
+    const selectedLang = e.target.value;
+    let targetPath;
+
+    if (selectedLang === 'en') {
+        targetPath = `./${currentPage}`;
+    } else {
+        targetPath = `./${selectedLang}/${currentPage}`;
+    }
+
+    window.location.href = targetPath;
+});
+</script>
+
+</body>
+</html>

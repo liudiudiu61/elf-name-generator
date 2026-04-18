@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Name Generators — FantasyNameForge</title>
+    <meta name="description" content="Browse all fantasy name generators. Find the perfect name for elves, DnD characters, kingdoms, taverns, and more.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .language-selector {
+            margin-left: auto;
+        }
+        .language-selector select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: #E0DAF0;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23E0DAF0' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 32px;
+        }
+        .language-selector select:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: #C9A84C;
+        }
+        .language-selector select:focus {
+            outline: none;
+            border-color: #C9A84C;
+            box-shadow: 0 0 0 2px rgba(201,168,76,0.2);
+        }
+        @media (max-width: 768px) {
+            .site-header .container {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .language-selector {
+                margin-left: 0;
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .language-selector select {
+                width: auto;
+                min-width: 160px;
+            }
+        }
+    </style>
+    <style>
+        .gen-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .gen-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+        .gen-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--clr-gold-500);
+        }
+        .gen-card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .gen-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            margin: 0 0 8px;
+            color: var(--clr-gold-400);
+        }
+        .gen-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+        .gen-card .card-tag {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--clr-gold-500);
+            color: var(--clr-forest-900);
+        }
+        .gen-card .card-tag.coming-soon {
+            background: var(--border);
+            color: var(--text-muted);
+        }
+        .page-intro {
+            max-width: 720px;
+        }
+        .page-intro h1 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--clr-gold-400);
+            margin: 0 0 16px;
+        }
+        .page-intro p {
+            font-size: 1.0625rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo">✦ FantasyNameForge</a>
+        <nav class="site-nav">
+            <ul>
+                <li><a href="name-generators.html" aria-current="page">Name Generators</a></li>
+                <li><a href="index.html">Elf Names</a></li>
+                <li><a href="dnd-name-generator.html">DnD Names</a></li>
+                <li><a href="fantasy-name-generator.html">Fantasy Names</a></li>
+            </ul>
+        </nav>
+            <div class="language-selector">
+                <select id="language-selector" aria-label="Select Language">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="es" selected>🇪🇸 Español</option>
+                    <option value="pl">🇵🇱 Polski</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                </select>
+            </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="index.html">Home</a></li>
+            <li>Name Generators</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+    <section class="content-section">
+        <div class="container">
+            <div class="page-intro">
+                <h1>Fantasy Name Generators</h1>
+                <p>Browse our collection of free name generators. Each tool is built with lore-accurate linguistic patterns so every name feels authentic — whether you're rolling a DnD character, starting a WoW alt, or writing your next fantasy novel.</p>
+            </div>
+
+            <div class="gen-grid">
+
+                <!-- Elf Name Generator -->
+                <a href="index.html" class="gen-card">
+                    <div class="gen-card-icon">🧝</div>
+                    <h3>Elf Name Generator</h3>
+                    <p>Generate names for High Elves, Wood Elves, Dark Elves (Drow), Night Elves, Blood Elves, and Half Elves. Perfect for DnD and WoW.</p>
+                    <span class="card-tag">Available</span>
+                </a>
+
+                <!-- DnD Name Generator -->
+                <a href="dnd-name-generator.html" class="gen-card">
+                    <div class="gen-card-icon">🎲</div>
+                    <h3>DnD Name Generator</h3>
+                    <p>Names for all major Dungeons &amp; Dragons races — Dwarves, Halflings, Tieflings, Dragonborn, Gnomes, Half-Orcs, Humans, and more.</p>
+                    <span class="card-tag">Available</span>
+                </a>
+
+                <!-- Fantasy Name Generator -->
+                <a href="fantasy-name-generator.html" class="gen-card">
+                    <div class="gen-card-icon">✨</div>
+                    <h3>Fantasy Name Generator</h3>
+                    <p>Generate names for characters, kingdoms, taverns, magical artifacts, and more. Works for any fantasy setting or creative project.</p>
+                    <span class="card-tag">Available</span>
+                </a>
+
+                <!-- Night Elf -->
+                <a href="index.html" class="gen-card">
+                    <div class="gen-card-icon">🌙</div>
+                    <h3>Night Elf Name Generator</h3>
+                    <p>Create Kaldorei names for your WoW or WoW Classic characters, including druid and hunter options.</p>
+                    <span class="card-tag coming-soon">Coming Soon</span>
+                </a>
+
+                <!-- Dark Elf -->
+                <a href="index.html" class="gen-card">
+                    <div class="gen-card-icon">🕷️</div>
+                    <h3>Dark Elf Name Generator</h3>
+                    <p>Generate Drow names for DnD campaigns or Dunmer names for Elder Scrolls adventures.</p>
+                    <span class="card-tag coming-soon">Coming Soon</span>
+                </a>
+
+                <!-- Wood Elf -->
+                <a href="index.html" class="gen-card">
+                    <div class="gen-card-icon">🌿</div>
+                    <h3>Wood Elf Name Generator</h3>
+                    <p>Discover nature-inspired names for forest-dwelling elf characters in DnD and other settings.</p>
+                    <span class="card-tag coming-soon">Coming Soon</span>
+                </a>
+
+                <!-- Blood Elf -->
+                <a href="index.html" class="gen-card">
+                    <div class="gen-card-icon">🩸</div>
+                    <h3>Blood Elf Name Generator</h3>
+                    <p>Find regal Sin'dorei names for your World of Warcraft Horde characters.</p>
+                    <span class="card-tag coming-soon">Coming Soon</span>
+                </a>
+
+                <!-- Half Elf -->
+                <a href="index.html" class="gen-card">
+                    <div class="gen-card-icon">⚔️</div>
+                    <h3>Half Elf Name Generator</h3>
+                    <p>Create names that blend human and elven heritage, ideal for DnD Half Elf characters.</p>
+                    <span class="card-tag coming-soon">Coming Soon</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>&copy; 2025 FantasyNameForge. All rights reserved. All generated names are free to use.</p>
+        <nav class="footer-nav">
+            <a href="about.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="contact.html">Contact</a>
+            <a href="sitemap.html">Sitemap</a>
+        </nav>
+    </div>
+</footer>
+
+</body>
+
+<script>
+(function() {
+    const languageSelector = document.getElementById('language-selector');
+    const currentPath = window.location.pathname;
+    const currentPage = currentPath.split('/').pop() || 'index.html';
+    languageSelector.addEventListener('change', (e) => {
+        const selectedLang = e.target.value;
+        let targetPath;
+        if (selectedLang === 'en') {
+            targetPath = `../${currentPage}`;
+        } else {
+            targetPath = `../${selectedLang}/${currentPage}`;
+        }
+        window.location.href = targetPath;
+    });
+})();
+</script>
+

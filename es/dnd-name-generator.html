@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DnD Name Generator — Generate Names for All D&amp;D Races</title>
+    <meta name="description" content="Generate lore-friendly names for all Dungeons & Dragons races including Dwarves, Halflings, Tieflings, Dragonborn, Gnomes, Half-Orcs, and Humans.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .language-selector {
+            margin-left: auto;
+        }
+        .language-selector select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: #E0DAF0;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23E0DAF0' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 32px;
+        }
+        .language-selector select:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: #C9A84C;
+        }
+        .language-selector select:focus {
+            outline: none;
+            border-color: #C9A84C;
+            box-shadow: 0 0 0 2px rgba(201,168,76,0.2);
+        }
+        @media (max-width: 768px) {
+            .site-header .container {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .language-selector {
+                margin-left: 0;
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .language-selector select {
+                width: auto;
+                min-width: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo">✦ FantasyNameForge</a>
+        <nav class="site-nav">
+            <ul>
+                <li><a href="name-generators.html">Name Generators</a></li>
+                <li><a href="index.html">Elf Names</a></li>
+                <li><a href="dnd-name-generator.html" aria-current="page">DnD Names</a></li>
+                <li><a href="fantasy-name-generator.html">Fantasy Names</a></li>
+            </ul>
+        </nav>
+            <div class="language-selector">
+                <select id="language-selector" aria-label="Select Language">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="es" selected>🇪🇸 Español</option>
+                    <option value="pl">🇵🇱 Polski</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                </select>
+            </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="name-generators.html">Name Generators</a></li>
+            <li>DnD Name Generator</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h1>DnD Name Generator</h1>
+        <p class="hero-sub">Generate lore-friendly names for all major Dungeons &amp; Dragons races. Select a race and gender, then click generate to discover your perfect character name.</p>
+    </div>
+</section>
+
+<!-- GENERATOR -->
+<section class="generator-section">
+    <div class="container">
+        <div class="generator-card">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="race-select">Race</label>
+                    <select id="race-select">
+                        <option value="dwarf">Dwarf</option>
+                        <option value="halfling">Halfling</option>
+                        <option value="human">Human</option>
+                        <option value="dragonborn">Dragonborn</option>
+                        <option value="gnome">Gnome</option>
+                        <option value="half-orc">Half-Orc</option>
+                        <option value="tiefling">Tiefling</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="gender-select">Gender</label>
+                    <select id="gender-select">
+                        <option value="any">Any</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="count-select">Number of Names</label>
+                    <select id="count-select">
+                        <option value="6">6 names</option>
+                        <option value="8">8 names</option>
+                        <option value="12">12 names</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-generate" id="btn-generate">✦ Generate DnD Names</button>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="results-area" class="results-area">
+            <p class="results-placeholder">Select your preferences and click generate to discover your DnD names.</p>
+        </div>
+        <div class="results-actions" id="results-actions" style="display:none;">
+            <button class="btn-secondary" id="btn-copy-all">Copy All Names</button>
+            <button class="btn-generate" id="btn-regenerate">✦ Generate Again</button>
+        </div>
+
+        <!-- SAVED -->
+        <div class="saved-section" id="saved-section">
+            <h3>♥ Saved Names</h3>
+            <div id="saved-list" class="saved-list"></div>
+            <div class="saved-actions">
+                <button class="btn-secondary btn-sm" id="btn-copy-saved">Copy Saved Names</button>
+                <button class="btn-secondary btn-sm" id="btn-clear-saved">Clear All</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<section class="content-section">
+    <div class="container content-area">
+        <h2>How to Use the DnD Name Generator</h2>
+        <p>Start by selecting a race from the dropdown — each race pulls from a unique pool of syllables, phonetic rules, and cultural conventions drawn from official Dungeons &amp; Dragons lore. Choose a gender preference, pick how many names you want, and click generate. Every name comes with a suggested meaning tied to that race's traditions. Click the heart icon to save favorites and the copy button to grab any name instantly.</p>
+
+        <h2>DnD Naming Conventions by Race</h2>
+
+        <h3>Dwarf Names</h3>
+        <p>Dwarf names in DnD are heavy, consonant-rich, and echo the sounds of hammers on anvils. Clan names are a source of immense pride. Male names like Thoradin, Barendd, and Orsik feel rugged and dependable, while female names like Kathra, Diesa, and Vistra carry the same stony gravitas. Our generator follows these patterns to produce names that would feel at home in any dwarven stronghold.</p>
+
+        <h3>Halfling Names</h3>
+        <p>Halfling names are warm, friendly, and approachable — much like the halflings themselves. They tend to be short with soft sounds and a homely quality. Names like Merric, Cade, Lidda, and Vani are typical. Halflings also love nicknames, so many generated names naturally lend themselves to shorter, affectionate forms that other party members might use.</p>
+
+        <h3>Human Names</h3>
+        <p>Human names in DnD span the widest range of any race because humans are the most culturally diverse. Depending on the setting, human names can draw from Calishite, Chondathan, Damaran, Illuskan, Mulan, Rashemi, Shou, or Turami traditions, each inspired by different real-world linguistic roots. Our generator produces names across these cultural groups so you can find the right fit for your character's background.</p>
+
+        <h3>Dragonborn Names</h3>
+        <p>Dragonborn names are dramatic and powerful, often featuring hard consonants, guttural sounds, and a sense of draconic grandeur. Clan names come before personal names as a mark of honor. Names like Bharash, Donaar, Akra, and Farideh exemplify the bold phonetic quality of dragonborn naming. Our generator captures this fierce, proud aesthetic.</p>
+
+        <h3>Gnome Names</h3>
+        <p>Gnome names are playful, inventive, and often surprisingly long. Gnomes love accumulating names throughout their lives — nicknames, descriptive names, and clan names can stack up into delightfully lengthy full titles. Short forms like Zook, Boddynock, Bimpnottin, and Ellywick are what most people actually use. Our generator provides both practical short names and the whimsical quality gnomes are known for.</p>
+
+        <h3>Half-Orc Names</h3>
+        <p>Half-Orc names reflect their dual heritage. Some lean into their orcish roots with guttural, aggressive-sounding names like Dench, Gell, Shump, and Thokk. Others adopt human names to better fit into civilized society. The most interesting Half-Orc names sit somewhere in between — recognizably orcish but softened slightly. Our generator provides options across this spectrum.</p>
+
+        <h3>Tiefling Names</h3>
+        <p>Tiefling names fall into three categories: infernal names reflecting their fiendish bloodline, virtue names that represent a concept they aspire to embody, and names borrowed from the culture they grew up in. Infernal names like Amnon, Morthos, Bryseis, and Orianna sound exotic and slightly ominous. Virtue names like Carrion, Glory, Hope, and Torment are uniquely tiefling. Our generator draws from all three traditions.</p>
+
+        <h2>Tips for Choosing a DnD Character Name</h2>
+        <p>Consider how the name sounds when spoken aloud at the table — your DM and fellow players will say it hundreds of times over a campaign. Two to three syllables is the sweet spot for memorability. Think about whether the name matches your character's class and personality: a tiefling warlock named "Hope" tells a very different story than one named "Morthos." Generate several batches, save your favorites, and sleep on it before committing.</p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Can I use these names in my DnD campaign?</h3>
+        <p>Yes. All names are free to use for any purpose — campaigns, published adventures, character backstories, or any other creative project. No attribution required.</p>
+
+        <h3>Are these names from official DnD books?</h3>
+        <p>Our names are original creations that follow the phonetic patterns and conventions established in official DnD sourcebooks. They are lore-friendly but not directly copied from existing characters, so you won't accidentally name your dwarf after someone else's NPC.</p>
+
+        <h3>What DnD edition do these names work for?</h3>
+        <p>The naming conventions we follow are consistent across DnD 5th Edition, 3.5, Pathfinder, and most other d20-based fantasy systems. Names are setting-agnostic enough to work in Forgotten Realms, Greyhawk, Eberron, or homebrew worlds.</p>
+    </div>
+</section>
+
+<!-- RELATED -->
+<section class="related-section">
+    <div class="container">
+        <h2 class="related-title">Explore More Name Generators</h2>
+        <div class="related-grid">
+            <a href="index.html" class="related-card">
+                <h3>Elf Name Generator</h3>
+                <p>Generate names for High Elves, Wood Elves, Dark Elves, Night Elves, Blood Elves, and Half Elves.</p>
+            </a>
+            <a href="fantasy-name-generator.html" class="related-card">
+                <h3>Fantasy Name Generator</h3>
+                <p>Generate names for characters, kingdoms, taverns, and magical artifacts in any fantasy setting.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>&copy; 2025 FantasyNameForge. All rights reserved. All generated names are free to use.</p>
+        <nav class="footer-nav">
+            <a href="about.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="contact.html">Contact</a>
+            <a href="sitemap.html">Sitemap</a>
+        </nav>
+    </div>
+</footer>
+
+<script>
+const nameData = {
+    dwarf: {
+        male: {
+            prefixes: ["Thor","Bar","Ors","Brot","Dain","Gim","Kild","Ulf","Vond","Trav","Duer","Gren","Bael","Rum","Hjar","Osk","Brun","Gar","Nurd","Thur"],
+            suffixes: ["in","ak","ik","or","end","rim","gar","dur","mund","ok","ek","ar","grim","dal","rek","un","ald","orn","an","ik"]
+        },
+        female: {
+            prefixes: ["Kath","Dies","Vist","Amb","Eld","Gurd","Hild","Ris","Tor","Bael","Finn","Gwen","Heid","Mard","Kris","Sann","Dag","Aud","Frey","Sigr"],
+            suffixes: ["ra","a","ri","eth","lyn","is","da","na","ga","run","hild","rid","ryn","ith","va","ma","la","bra","sa","ta"]
+        },
+        meanings: ["Stone Guardian","Forge Keeper","Anvil Born","Mountain's Echo","Iron Willed","Gem Seeker","Tunnel Warden","Ale Blessed","Hammer Sworn","Deep Delver","Gold Finder","Shield Bearer","Oath Keeper","Rune Carver","Battle Hardy","Clan Honored","Hearth Tender","Axe Tempered","Bedrock Soul","Mithril Heart"]
+    },
+    halfling: {
+        male: {
+            prefixes: ["Mer","Cor","Gar","Per","Os","Cad","Eld","Wen","Ros","Fin","Bil","Sam","Tod","Pip","Lio","Mar","And","Ned","Will","Lav"],
+            suffixes: ["ric","in","ry","don","car","ell","on","ias","co","by","bo","ly","ton","eo","an","ric","mund","win","ard","ster"]
+        },
+        female: {
+            prefixes: ["Lid","Van","Sha","Cor","Lav","Mer","And","Ber","Cal","Dor","Eil","Fen","Gio","Hal","Ida","Jol","Kir","Lil","Mag","Ned"],
+            suffixes: ["da","i","ena","alie","inia","ica","ina","ette","ia","ola","ria","sey","lyn","ora","ine","isa","ina","anda","elle","ary"]
+        },
+        meanings: ["Lucky Wanderer","Joyful Heart","Green Thumb","River Walker","Pie Baker","Sunshine Friend","Meadow Dancer","Gentle Soul","Quick Fingers","Warm Hearth","Berry Picker","Story Teller","Dawn Riser","Good Natured","Silver Tongued","Merry Traveler","Kind Spirit","Feast Lover","Bright Eyed","Light Footed"]
+    },
+    human: {
+        male: {
+            prefixes: ["Dar","And","Bor","Cel","Dom","Edr","Fal","Gor","Hask","Ild","Jor","Kael","Lor","Mar","Nav","Orl","Pav","Ren","Sev","Tyr"],
+            suffixes: ["ian","on","ric","ven","ek","is","and","ius","en","or","ald","eth","im","ash","an","us","win","ard","iel","os"]
+        },
+        female: {
+            prefixes: ["Ar","Bri","Cal","Del","Eli","Fay","Gar","Hel","Isa","Jas","Kel","Lir","Mir","Nav","Oli","Pav","Ros","Sel","Tar","Val"],
+            suffixes: ["iana","enne","ia","ora","ine","yn","issa","ene","elle","ina","ith","wyn","ala","era","iel","isa","anda","ira","ina","essa"]
+        },
+        meanings: ["Noble Born","Shield of the People","Wandering Spirit","Crown Blessed","Storm Bringer","Dawn Watcher","Silver Hand","Oath Bound","River Daughter","Horizon Seeker","Fortune's Favored","Brave Hearted","Kingdom's Pride","Iron Resolve","Flame Keeper","Just Ruler","Peace Bringer","Sword Sworn","Golden Voiced","Star Guided"]
+    },
+    dragonborn: {
+        male: {
+            prefixes: ["Bhar","Don","Ghe","Kri","Med","Nar","Pand","Rav","Sham","Tor","Ari","Bala","Dra","Gor","Hes","Kor","Meh","Nith","Ren","Vor"],
+            suffixes: ["ash","aar","esh","iv","ash","jhan","sar","aax","usk","inn","jit","asar","agos","rash","kan","mash","dok","sar","dak","thar"]
+        },
+        female: {
+            prefixes: ["Ak","Bir","Cor","Fari","Har","Jhe","Kal","Mir","Nar","Per","Rai","Sur","Tha","Ur","Vy","Zel","Opr","Biri","Hav","Med"],
+            suffixes: ["ra","ann","ith","deh","issa","ri","eth","esh","ala","ira","stina","vyre","xia","ash","ana","ra","ith","ssa","rea","usha"]
+        },
+        meanings: ["Dragon's Fury","Flame Crowned","Thunder Scale","Clan Champion","Storm Breath","Ember Heart","Platinum Blessed","Claw of Honor","Wing Born","Inferno Walker","Wyrm Blooded","Fire Forged","Scale Warden","Draconic Pride","Lightning Fang","Ash Strider","Gold Scaled","Battle Roar","Ancient Blood","Sky Sovereign"]
+    },
+    gnome: {
+        male: {
+            prefixes: ["Bodd","Zook","Nim","Glib","Ren","Wor","Jeb","Flim","Nak","Pog","Dib","Quil","Ras","Seeb","Tink","Wob","Fiz","Gaz","Bim","Nack"],
+            suffixes: ["ynock","le","ble","wort","kin","ber","wick","snap","ton","ble","gar","ren","bo","ster","er","lin","nap","dot","nik","well"]
+        },
+        female: {
+            prefixes: ["Ell","Bim","Car","Don","Ell","Loo","Nyx","Ore","Pip","Roy","Sha","Tan","Wav","Zin","Bree","Daf","Fen","Gal","Ivy","Jol"],
+            suffixes: ["ywick","ia","lin","ina","iss","phe","xa","tta","pa","ella","na","dle","ver","nia","ze","ody","ila","ina","ette","ynn"]
+        },
+        meanings: ["Bright Tinkerer","Gem Polisher","Clockwork Dreamer","Spark Chaser","Gadget Maker","Riddle Spinner","Prism Finder","Bubble Blower","Lens Crafter","Giggle Smith","Wonder Seeker","Cog Turner","Star Gazer","Puzzle Master","Flask Mixer","Color Weaver","Spring Winder","Echo Catcher","Whimsy Born","Crystal Tuner"]
+    },
+    "half-orc": {
+        male: {
+            prefixes: ["Den","Gell","Hen","Holm","Mord","Shum","Thok","Kro","Brug","Dor","Gra","Hul","Mug","Nar","Rog","Sla","Ug","Vra","Yur","Zag"],
+            suffixes: ["ch","k","g","ek","ak","p","k","gar","ash","uk","or","an","rok","nak","dul","ug","mak","th","ok","mar"]
+        },
+        female: {
+            prefixes: ["Bag","Eel","Gri","Kan","Mev","Ov","Shu","Vol","Yev","Bre","Dur","Fen","Hol","Jas","Kel","Lor","Nar","Pav","Ren","Tha"],
+            suffixes: ["gi","th","ka","ra","ella","sha","ga","na","da","ene","ith","la","va","ika","ri","ssa","ma","ra","ta","ne"]
+        },
+        meanings: ["Skull Crusher","Bone Breaker","War Scarred","Iron Tusk","Blood Rage","Thunder Fist","Battle Born","Scar Weaver","Stone Jaw","Fury Driven","Unchained","Storm Caller","Orc Blooded","Tusk Honored","Siege Breaker","Wolf Heart","Savage Grace","Dual Natured","Honor Seeker","Rage Tempered"]
+    },
+    tiefling: {
+        male: {
+            prefixes: ["Amn","Mort","Ther","Aky","Dam","Ekh","Iah","Kair","Luc","Mel","Pey","Sal","Skam","Val","Zar","Cri","Hex","Mal","Ori","Rav"],
+            suffixes: ["on","hos","as","las","akos","mon","ron","ius","iel","ech","ton","ros","os","mar","iel","nus","ax","sar","an","ek"]
+        },
+        female: {
+            prefixes: ["Bry","Ori","Ria","Nem","Call","Lil","Phe","Sar","Vel","Dez","Aza","Cri","Fey","Hex","Ire","Kar","Mor","Nef","Syl","Zel"],
+            suffixes: ["seis","anna","sta","eia","iope","ith","nora","iel","vet","ira","zel","ssa","sha","ia","ne","yna","gana","ari","ira","da"]
+        },
+        virtue: ["Ambition","Art","Carrion","Creed","Despair","Fear","Glory","Hope","Ideal","Music","Nowhere","Open","Poetry","Quest","Random","Reverence","Sorrow","Torment","Weary","Wit"],
+        meanings: ["Infernal Legacy","Shadow Born","Flame Touched","Fiend Blooded","Abyssal Echo","Ember Souled","Twilight Walker","Horned Wanderer","Pact Marked","Sin Scarred","Devil's Grin","Ashen Grace","Brimstone Heir","Nether Bound","Dark Gifted","Curse Breaker","Ember Eyed","Veil Piercer","Night Blessed","Chaos Forged"]
+    }
+};
+
+let savedNames = [];
+
+function generateName(race, gender) {
+    const data = nameData[race];
+    let g = gender;
+    if (g === "any") g = Math.random() < 0.5 ? "male" : "female";
+
+    // Tiefling virtue name chance
+    if (race === "tiefling" && Math.random() < 0.25) {
+        const vn = data.virtue[Math.floor(Math.random() * data.virtue.length)];
+        const meaning = data.meanings[Math.floor(Math.random() * data.meanings.length)];
+        return { name: vn, meaning: meaning, gender: g };
+    }
+
+    const pool = data[g];
+    const prefix = pool.prefixes[Math.floor(Math.random() * pool.prefixes.length)];
+    const suffix = pool.suffixes[Math.floor(Math.random() * pool.suffixes.length)];
+    const meaning = data.meanings[Math.floor(Math.random() * data.meanings.length)];
+    return { name: prefix + suffix, meaning: meaning, gender: g };
+}
+
+function renderResults(names) {
+    const area = document.getElementById("results-area");
+    area.innerHTML = "";
+    const grid = document.createElement("div");
+    grid.className = "results-grid";
+    names.forEach(n => {
+        const card = document.createElement("div");
+        card.className = "name-card";
+        card.innerHTML = `
+            <div class="name-card-top">
+                <span class="name-text">${n.name}</span>
+                <div class="name-actions">
+                    <button class="btn-icon btn-copy" title="Copy name" onclick="copyText('${n.name}')">📋</button>
+                    <button class="btn-icon btn-save" title="Save name" onclick="saveName('${n.name}', this)">♡</button>
+                </div>
+            </div>
+            <span class="name-meaning">"${n.meaning}"</span>
+        `;
+        grid.appendChild(card);
+    });
+    area.appendChild(grid);
+    document.getElementById("results-actions").style.display = "flex";
+}
+
+function generate() {
+    const race = document.getElementById("race-select").value;
+    const gender = document.getElementById("gender-select").value;
+    const count = parseInt(document.getElementById("count-select").value);
+    const names = [];
+    const seen = new Set();
+    let attempts = 0;
+    while (names.length < count && attempts < 200) {
+        const n = generateName(race, gender);
+        if (!seen.has(n.name)) {
+            seen.add(n.name);
+            names.push(n);
+        }
+        attempts++;
+    }
+    renderResults(names);
+}
+
+function copyText(text) {
+    navigator.clipboard.writeText(text);
+}
+
+function saveName(name, btn) {
+    if (!savedNames.includes(name)) {
+        savedNames.push(name);
+        btn.textContent = "♥";
+        renderSaved();
+    }
+}
+
+function renderSaved() {
+    const list = document.getElementById("saved-list");
+    list.innerHTML = "";
+    savedNames.forEach((n, i) => {
+        const tag = document.createElement("span");
+        tag.className = "saved-tag";
+        tag.innerHTML = `${n} <button onclick="removeSaved(${i})">✕</button>`;
+        list.appendChild(tag);
+    });
+}
+
+function removeSaved(i) {
+    savedNames.splice(i, 1);
+    renderSaved();
+}
+
+document.getElementById("btn-generate").addEventListener("click", generate);
+document.getElementById("btn-regenerate").addEventListener("click", generate);
+document.getElementById("btn-copy-all").addEventListener("click", () => {
+    const names = document.querySelectorAll(".name-text");
+    const text = Array.from(names).map(n => n.textContent).join("\n");
+    navigator.clipboard.writeText(text);
+});
+document.getElementById("btn-copy-saved").addEventListener("click", () => {
+    navigator.clipboard.writeText(savedNames.join("\n"));
+});
+document.getElementById("btn-clear-saved").addEventListener("click", () => {
+    savedNames = [];
+    renderSaved();
+});
+</script>
+
+</body>
+
+<script>
+(function() {
+    const languageSelector = document.getElementById('language-selector');
+    const currentPath = window.location.pathname;
+    const currentPage = currentPath.split('/').pop() || 'index.html';
+    languageSelector.addEventListener('change', (e) => {
+        const selectedLang = e.target.value;
+        let targetPath;
+        if (selectedLang === 'en') {
+            targetPath = `../${currentPage}`;
+        } else {
+            targetPath = `../${selectedLang}/${currentPage}`;
+        }
+        window.location.href = targetPath;
+    });
+})();
+</script>
+
