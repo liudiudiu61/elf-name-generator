@@ -50,7 +50,7 @@
 <html lang="fr">
 <title>Générateur de Noms d'Elfes — Créez des Noms d'Elfes Fantastiques</title>
 <link rel="stylesheet" href="../styles.css">
-<link rel="canonical" href="https://www.example.com/fr/">
+<link rel="canonical" href="https://www.elfnamegenerator.it.com/fr/">
 ```
 
 #### 1.2 更新导航菜单
@@ -76,18 +76,18 @@
 在每个页面的`<head>`中添加：
 
 ```html
-<link rel="alternate" hreflang="en" href="https://www.example.com/" />
-<link rel="alternate" hreflang="fr" href="https://www.example.com/fr/" />
-<link rel="alternate" hreflang="es" href="https://www.example.com/es/" />
-<link rel="alternate" hreflang="pl" href="https://www.example.com/pl/" />
-<link rel="alternate" hreflang="de" href="https://www.example.com/de/" />
-<link rel="alternate" hreflang="x-default" href="https://www.example.com/" />
+<link rel="alternate" hreflang="en" href="https://www.elfnamegenerator.it.com/" />
+<link rel="alternate" hreflang="fr" href="https://www.elfnamegenerator.it.com/fr/" />
+<link rel="alternate" hreflang="es" href="https://www.elfnamegenerator.it.com/es/" />
+<link rel="alternate" hreflang="pl" href="https://www.elfnamegenerator.it.com/pl/" />
+<link rel="alternate" hreflang="de" href="https://www.elfnamegenerator.it.com/de/" />
+<link rel="alternate" hreflang="x-default" href="https://www.elfnamegenerator.it.com/" />
 ```
 
 #### 2.2 更新Open Graph标签
 ```html
 <meta property="og:title" content="Générateur de Noms d'Elfes — Créez des Noms Fantastiques">
-<meta property="og:url" content="https://www.example.com/fr/">
+<meta property="og:url" content="https://www.elfnamegenerator.it.com/fr/">
 <meta property="og:locale" content="fr_FR">
 ```
 
@@ -100,7 +100,7 @@
     "name": "Générateur de Noms d'Elfes",
     "description": "...",
     "inLanguage": "fr",
-    "url": "https://www.example.com/fr/"
+    "url": "https://www.elfnamegenerator.it.com/fr/"
 }
 ```
 
